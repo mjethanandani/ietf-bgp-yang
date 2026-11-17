@@ -268,21 +268,6 @@ module ietf-bgp-types {
        RFC 5065: Autonomous System Configuration for BGP.";
   }
 
-  typedef bgp-session-direction {
-    type enumeration {
-      enum inbound {
-        description
-          "Refers to all NLRI received from the BGP peer";
-      }
-      enum oubound {
-        description
-          "Refers to all NLRI advertised to the BGP peer";
-      }
-    }
-    description
-      "Type to describe the direction of NLRI transmission";
-  }
-
   typedef rr-cluster-id-type {
     type union {
       type uint32;
