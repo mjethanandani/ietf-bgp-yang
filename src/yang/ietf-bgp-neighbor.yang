@@ -239,12 +239,9 @@ submodule ietf-bgp-neighbor {
          bgpPeerIn/OutUpdates.";
     }
     leaf update-time {
-      type yang:timeticks;
+      type yang:date-and-time;
       description
-        "Timestamp for the last BGP UPDATE message for the peer.
-
-         The value is the timestamp in seconds relative to
-         the Unix Epoch (Jan 1, 1970 00:00:00 UTC).";
+        "Timestamp for the last BGP UPDATE message for the peer.";
       reference
         "RFC 4271: A Border Gateway Protocol 4 (BGP-4), Section 4.3 
          RFC 4271: A Border Gateway Protocol 4 (BGP-4), Established

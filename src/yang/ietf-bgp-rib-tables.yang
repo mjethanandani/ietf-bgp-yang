@@ -90,12 +90,9 @@ submodule ietf-bgp-rib-tables {
       "Data definitions for flags and other information attached
        to routes in both LOC-RIB and Adj-RIB";
     leaf last-modified {
-      type yang:timeticks;
+      type yang:date-and-time;
       description
-        "Timestamp when this path was last modified.
-
-         The value is the timestamp in seconds relative to
-         the Unix Epoch (Jan 1, 1970 00:00:00 UTC).";
+        "Timestamp when this path was last modified.";
     }
     leaf eligible-route {
       type boolean;
