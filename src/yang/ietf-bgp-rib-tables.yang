@@ -19,7 +19,8 @@ submodule ietf-bgp-rib-tables {
   import ietf-routing {
     prefix rt;
     reference
-      "RFC 8022: A YANG Data Model for Routing Management.";
+      "RFC 8349: A YANG Data Model for Routing Management
+       (NMDA Version)";
   }
   import ietf-bgp-types {
     prefix ibt;
