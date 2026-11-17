@@ -11,7 +11,7 @@ module iana-bgp-community-types {
   }
 
   organization
-    "IANA";
+    "Internet Assigned Numbers Authority (IANA)";
   contact
     "Internet Assigned Numbers Authority
 

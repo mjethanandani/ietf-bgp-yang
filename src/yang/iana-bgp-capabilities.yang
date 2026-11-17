@@ -10,7 +10,7 @@ module iana-bgp-capabilities {
   }
 
   organization
-    "IANA";
+    "Internet Assigned Numbers Authority (IANA)";
   contact
     "Internet Assigned Numbers Authority
 
