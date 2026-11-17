@@ -430,7 +430,7 @@ module iana-bgp-notification {
       "RFC 4271: A Border Gateway Protocol 4 (BGP-4), Section 6.3.";
   }
 
-  identity open-optional-attribute-error {
+  identity update-optional-attribute-error {
     base update-message-error;
     description
       "If an optional attribute is recognized, then the value of this
@@ -445,7 +445,7 @@ module iana-bgp-notification {
       "RFC 4271: A Border Gateway Protocol 4 (BGP-4), Section 6.3.";
   }
 
-  identity open-invalid-network-field {
+  identity update-invalid-network-field {
     base update-message-error;
     description
       "The NLRI field in the UPDATE message is checked for syntactic
@@ -457,7 +457,7 @@ module iana-bgp-notification {
       "RFC 4271: A Border Gateway Protocol 4 (BGP-4), Section 6.3.";
   }
 
-  identity open-malformed-as-path {
+  identity update-malformed-as-path {
     base update-message-error;
     description
       "The AS_PATH attribute is checked for syntactic correctness.
