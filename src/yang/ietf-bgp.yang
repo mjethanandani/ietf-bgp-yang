@@ -191,7 +191,7 @@ module ietf-bgp {
               If the check determines they are not equal and
               treat-as-withdraw is false, a BGP NOTIFICATION is sent.
               If treat-as-withdraw is true, the routes will be
-              withdraw without and no NOTIFICATION is sent.";
+              withdrawn and no NOTIFICATION is sent.";
            reference
              "RFC 4271: A Border Gateway Protocol 4 (BGP-4),
               Section 6.3.
