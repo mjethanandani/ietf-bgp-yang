@@ -1842,7 +1842,7 @@ INSERT_TEXT_FROM_FILE(../src/yang/example-bgp-configuration-a.1.5.xml,68)
         the versions used in this document and may need to be updated
         to match locally available module versions.</t>
 
-        <t>To validate example A.1.3 (configuration data):</t>
+        <t>To validate example <xref target="vrf-configuration-example"/> (configuration data):</t>
         <figure>
           <artwork>
 yanglint -ii -t config -x sm-data.xml \
@@ -1858,8 +1858,9 @@ yanglint -ii -t config -x sm-data.xml \
           </artwork>
         </figure>
 
-        <t>To validate example A.1.6 (configuration and operational
-        state data):</t>
+        <t>To validate example 
+           <xref target="schema-mount-configuration-example"/>
+           (configuration and operational state data):</t>
         <figure>
           <artwork>
 yanglint -ii -t get -x sm-data.xml \
