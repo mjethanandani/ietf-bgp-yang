@@ -136,6 +136,12 @@ submodule ietf-bgp-common-multiprotocol {
     leaf enabled {
       type boolean;
       must ". = ../../../../graceful-restart/enabled";
+      must "not(.) or ../../../../graceful-restart/enabled" {
+        error-message
+          "Graceful restart for an AFI/SAFI requires graceful restart
+           to be enabled for the containing instance, peer-group or
+           neighbor.";
+      }
       default "false";
       description
         "This leaf indicates whether graceful-restart is enabled for
