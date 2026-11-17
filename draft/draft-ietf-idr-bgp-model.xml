@@ -1522,6 +1522,9 @@ INSERT_TEXT_FROM_FILE(../bin/submodules/ietf-bgp-session-security@YYYY-MM-DD.yan
 
       <t>Adrian Farrel provided review of the AS_PATH regular expression
       ABNF.</t>
+
+      <t>Ketan Talaulikar contributed to the quality of this document as part
+      of his routing area director review.</t>
     </section>
   </middle>
 
