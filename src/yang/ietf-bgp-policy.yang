@@ -733,6 +733,7 @@ module ietf-bgp-policy {
 
         leaf options {
           type bgp-set-community-option-type;
+          default "replace";
           description
             "Options for modifying the community attribute with
              the specified values.  These options apply to both
@@ -779,6 +780,7 @@ module ietf-bgp-policy {
 
         leaf options {
           type bgp-set-community-option-type;
+          default "replace";
           description
             "Options for modifying the community attribute with
              the specified values.  These options apply to both
@@ -822,6 +824,7 @@ module ietf-bgp-policy {
 
         leaf options {
           type bgp-set-community-option-type;
+          default "replace";
           description
             "Options for modifying the community attribute with
              the specified values.  These options apply to both
@@ -865,6 +868,7 @@ module ietf-bgp-policy {
 
         leaf options {
           type bgp-set-community-option-type;
+          default "replace";
           description
             "Options for modifying the community attribute with
              the specified values. These options apply to both
