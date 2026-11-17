@@ -80,12 +80,17 @@ module iana-bgp-rib-types {
     base ineligible-route-reason;
     description
       "Route was ineligible due to CLUSTER_LIST loop";
+    reference
+      "RFC 4456: BGP Route Reflection, Section 8.";
   }
 
   identity ineligible-as-loop {
     base ineligible-route-reason;
     description
       "Route was ineligible due to AS_PATH loop";
+    reference
+      "RFC 4271: A Border Gateway Protocol 4 (BGP-4),
+       Section 9.1.2.";
   }
 
   identity ineligible-originator {
@@ -93,6 +98,8 @@ module iana-bgp-rib-types {
     description
       "Route was ineligible due to ORIGINATOR_ID. For example, update
        has local router as originator";
+    reference
+      "RFC 4456: BGP Route Reflection, Section 8.";
   }
 
   identity ineligible-confed {
@@ -100,6 +107,8 @@ module iana-bgp-rib-types {
     description
       "Route was ineligible due to a loop in the AS_CONFED_SEQUENCE
        or AS_CONFED_SET attributes";
+    reference
+      "RFC 5065: Autonomous System Confederations for BGP";
   }
 
   identity bgp-not-selected-bestpath {
