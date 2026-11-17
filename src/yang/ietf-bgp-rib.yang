@@ -11,7 +11,7 @@ submodule ietf-bgp-rib {
   import iana-bgp-afi-safi-types {
     prefix bast;
     reference
-      "RFC XXXX: YANG Model for Border Gateway Protocol (BGP-4).";
+      "IANA_FOO_URL_With_REV";
   }
   import ietf-bgp-types {
     prefix ibt;

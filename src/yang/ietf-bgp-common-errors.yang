@@ -7,7 +7,7 @@ submodule ietf-bgp-common-errors {
   import iana-bgp-notification {
     prefix bn;
     reference
-      "RFC XXXX: YANG Model for Border Gateway Protocol (BGP-4).";
+      "IANA_FOO_URL_With_REV";
   }
   import ietf-yang-types {
     prefix yang;

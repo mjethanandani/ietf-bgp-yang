@@ -30,7 +30,7 @@ submodule ietf-bgp-rib-tables {
   import iana-bgp-rib-types {
     prefix brt;
     reference
-      "RFC XXXX: YANG module for Border Gateway Protocol (BGP-4).";
+      "IANA_FOO_URL_With_REV";
   }
   import ietf-yang-semver {
     prefix ysv;

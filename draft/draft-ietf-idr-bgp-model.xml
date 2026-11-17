@@ -212,6 +212,9 @@
         <t>RFC XXXX, where XXXX is the number assigned to this document at the
         time of publication.</t>
 
+	<t>IANA_FOO_URL_With_REV should be replaced with the stable IANA
+	publication point for each new module.</t>
+
         <t>YYYY-MM-DD with the actual date of the publication of this
         document.</t>
       </section>
@@ -2190,7 +2193,10 @@ NEG = "^" ; Negate set contents
     <section title="Initial Version of iana-bgp-notification YANG Module">
       <t><strong>RFC Editor: This appendix MUST be removed before
       publication.  Replace all occurrences of "RFC XXXX" with the RFC
-      number assigned to this document.</strong></t>
+      number assigned to this document.
+      IANA_FOO_URL_With_REV should be replaced with the stable IANA publication
+      point for each new module.
+      </strong></t>
       <t>This appendix contains the initial version of the
       "iana-bgp-notification" YANG module, provided here solely to allow
       verification of correctness prior to publication.  The authoritative
@@ -2208,7 +2214,10 @@ INSERT_TEXT_FROM_FILE(../bin/submodules/iana-bgp-notification@YYYY-MM-DD.yang)
     <section title="Initial Version of iana-bgp-capabilities YANG Module">
       <t><strong>RFC Editor: This appendix MUST be removed before
       publication.  Replace all occurrences of "RFC XXXX" with the RFC
-      number assigned to this document.</strong></t>
+      number assigned to this document.
+      IANA_FOO_URL_With_REV should be replaced with the stable IANA publication
+      point for each new module.
+      </strong></t>
       <t>This appendix contains the initial version of the
       "iana-bgp-capabilities" YANG module, provided here solely to allow
       verification of correctness prior to publication.  The authoritative
@@ -2226,7 +2235,10 @@ INSERT_TEXT_FROM_FILE(../bin/iana-bgp-capabilities@YYYY-MM-DD.yang)
     <section title="Initial Version of iana-bgp-afi-safi-types YANG Module">
       <t><strong>RFC Editor: This appendix MUST be removed before
       publication.  Replace all occurrences of "RFC XXXX" with the RFC
-      number assigned to this document.</strong></t>
+      number assigned to this document.
+      IANA_FOO_URL_With_REV should be replaced with the stable IANA publication
+      point for each new module.
+      </strong></t>
       <t>This appendix contains the initial version of the
       "iana-bgp-afi-safi-types" YANG module, provided here solely to allow
       verification of correctness prior to publication.  The authoritative
@@ -2244,7 +2256,10 @@ INSERT_TEXT_FROM_FILE(../bin/iana-bgp-afi-safi-types@YYYY-MM-DD.yang)
     <section title="Initial Version of iana-bgp-community-types YANG Module">
       <t><strong>RFC Editor: This appendix MUST be removed before
       publication.  Replace all occurrences of "RFC XXXX" with the RFC
-      number assigned to this document.</strong></t>
+      number assigned to this document.
+      IANA_FOO_URL_With_REV should be replaced with the stable IANA publication
+      point for each new module.
+      </strong></t>
       <t>This appendix contains the initial version of the
       "iana-bgp-community-types" YANG module, provided here solely to allow
       verification of correctness prior to publication.  The authoritative
@@ -2262,7 +2277,10 @@ INSERT_TEXT_FROM_FILE(../bin/iana-bgp-community-types@YYYY-MM-DD.yang)
     <section title="Initial Version of iana-bgp-rib-types YANG Module">
       <t><strong>RFC Editor: This appendix MUST be removed before
       publication.  Replace all occurrences of "RFC XXXX" with the RFC
-      number assigned to this document.</strong></t>
+      number assigned to this document.
+      IANA_FOO_URL_With_REV should be replaced with the stable IANA publication
+      point for each new module.
+      </strong></t>
       <t>This appendix contains the initial version of the
       "iana-bgp-rib-types" YANG module, provided here solely to allow
       verification of correctness prior to publication.  The authoritative
