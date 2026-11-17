@@ -2049,11 +2049,11 @@ INSERT_TEXT_FROM_FILE(../bin/ietf-bgp-policy@YYYY-MM-DD-tree.txt)
       </section>
       <section title="Matching AS_PATH Segment Types in AS_PATH Regular
        Expressions">
-        <t>There are no deployed implementations of BGP AS_PATH regular
-        expression matches that permit matching of AS_PATH segment types.  Known
-        implementations simply ignore the segment types for their internal
-        representation strings used by that implementation's regular
-        expression.  While this would seem to be problematic, and may create
+	<t>Known deployed implementations of BGP AS_PATH regular expression
+        matching do not expose AS_PATH segment types as tokens of the
+        expression. They ignore the segment types in the internal string
+        representation that their regular expressions are matched against.
+        While this would seem to be problematic, and may create
         difficulties in some specific scenarios, the following reasons have
         mitigated this consideration over the years:</t>
 
