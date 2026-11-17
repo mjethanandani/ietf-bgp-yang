@@ -368,12 +368,4 @@ submodule ietf-bgp-common-multiprotocol {
     // generic across L2VPN address families
     uses mp-all-afi-safi-common;
   }
-
-  // Config groupings for common groups
-
-  grouping mp-all-afi-safi-common-prefix-limit-config {
-    description
-      "Configuration parameters relating to prefix-limits for an
-       AFI-SAFI";
-  }
 }
