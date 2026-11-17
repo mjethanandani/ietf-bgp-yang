@@ -283,7 +283,7 @@ module ietf-bgp-types {
 
   typedef graceful-restart-time-type {
     type uint16 {
-      range "0..4096";
+      range "0..4095";
     }
     units "seconds";
     description

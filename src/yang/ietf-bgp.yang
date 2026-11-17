@@ -438,7 +438,7 @@ module ietf-bgp {
             uses graceful-restart-config;
             leaf peer-restart-time {
               type uint16 {
-                range "0..4096";
+                range "0..4095";
               }
               config false;
               description
