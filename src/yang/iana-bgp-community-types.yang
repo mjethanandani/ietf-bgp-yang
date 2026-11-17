@@ -208,8 +208,8 @@ module iana-bgp-community-types {
   typedef bgp-ipv6-ext-community-raw-type {
     type string {
       pattern 'ipv6-raw:'
-            + '([0-9A-Fa-f][0-9A-Fa-f]:){19}'
-            + '[0-9A-Fa-f][0-9A-Fa-f]';
+            + '([0-9A-F][0-9A-F]:){19}'
+            + '[0-9A-F][0-9A-F]';
     }
     description
       "Raw IPv6 extended community value encoded as
@@ -388,8 +388,8 @@ module iana-bgp-community-types {
   typedef bgp-ext-community-raw-type {
     type string {
       pattern 'raw:'
-            + '([0-9A-Fa-f][0-9A-Fa-f]:){7}'
-            + '[0-9A-Fa-f][0-9A-Fa-f]';
+            + '([0-9A-F][0-9A-F]:){7}'
+            + '[0-9A-F][0-9A-F]';
     }
     description
       "Raw extended community value encoded as
