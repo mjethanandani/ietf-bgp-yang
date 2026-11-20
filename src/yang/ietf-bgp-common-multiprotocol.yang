@@ -261,7 +261,7 @@ submodule ietf-bgp-common-multiprotocol {
       when "derived-from-or-self(../name, " +
            "'bast:l3vpn-ipv4-multicast')" {
         description
-          "Include this container for multicast IPv6 L3VPN specific
+          "Include this container for multicast IPv4 L3VPN specific
            configuration";
       }
       description

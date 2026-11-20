@@ -320,8 +320,8 @@ module ietf-bgp-types {
            as the Graceful Notification ('N') bit.  It is used to
            indicate Graceful Restart support for BGP NOTIFICATION
            messages.  A BGP speaker indicates support for the
-           procedures in this document by advertising a Graceful
-           Restart Capability with its 'N' bit set (value 1).";
+           procedures in RFC 8538 by advertising a Graceful Restart
+           Capability with its 'N' bit set (value 1).";
         reference
           "RFC 8538: Notification Message Support for BGP Graceful
            Restart, Section 2.";

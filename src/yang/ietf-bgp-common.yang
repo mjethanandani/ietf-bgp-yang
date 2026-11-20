@@ -320,7 +320,7 @@ submodule ietf-bgp-common {
           "This is the value of the instability metric at which a
            suppressed route becomes unsuppressed if it is reachable
            but currently suppressed. The value assigned to
-           reuse-below must be less than suppress-above.";
+           reuse-above must be less than suppress-above.";
       }
       leaf max-flap {
         type decimal64 {

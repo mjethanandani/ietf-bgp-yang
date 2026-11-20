@@ -145,7 +145,7 @@ module iana-bgp-notification {
        then the Error Subcode MUST be set to Bad Message Type.  The
        Data field MUST contain the erroneous Type field.
 
-       The value of the 'Message Header Error' Error subcode is 3.";
+       The value of the 'Bad Message Type' Error subcode is 3.";
     reference
       "RFC 4271: A Border Gateway Protocol 4 (BGP-4), Section 6.1.";
   }

@@ -145,7 +145,7 @@ submodule ietf-bgp-neighbor {
               this AFI/SAFI that are used for forwarding.  These
               include route that are:
 
-              - 'elibigle-route' is true.
+              - 'eligible-route' is true.
               - 'best-path' true, or the implementation installs this
                 route as part of multiple path load balancing
                 procedures."; 
