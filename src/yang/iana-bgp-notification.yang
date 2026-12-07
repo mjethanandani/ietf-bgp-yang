@@ -11,7 +11,7 @@ module iana-bgp-notification {
 
 
   organization
-    "IANA";
+    "Internet Assigned Numbers Authority (IANA)";
   contact
     "Internet Assigned Numbers Authority
 
@@ -49,6 +49,10 @@ module iana-bgp-notification {
 
      The most recent version of this YANG module is available at
      <https://www.iana.org/assignments/iana-bgp-notification>.
+
+     All revisions of IETF and IANA published modules can be found at
+     the 'YANG Parameters' registry group:
+     <https://www.iana.org/assignments/yang-parameters>.
 
      The key words 'MUST', 'MUST NOT', 'REQUIRED', 'SHALL', 'SHALL
      NOT', 'SHOULD', 'SHOULD NOT', 'RECOMMENDED', 'NOT RECOMMENDED',
@@ -141,7 +145,7 @@ module iana-bgp-notification {
        then the Error Subcode MUST be set to Bad Message Type.  The
        Data field MUST contain the erroneous Type field.
 
-       The value of the 'Message Header Error' Error subcode is 3.";
+       The value of the 'Bad Message Type' Error subcode is 3.";
     reference
       "RFC 4271: A Border Gateway Protocol 4 (BGP-4), Section 6.1.";
   }
@@ -426,7 +430,7 @@ module iana-bgp-notification {
       "RFC 4271: A Border Gateway Protocol 4 (BGP-4), Section 6.3.";
   }
 
-  identity open-optional-attribute-error {
+  identity update-optional-attribute-error {
     base update-message-error;
     description
       "If an optional attribute is recognized, then the value of this
@@ -441,7 +445,7 @@ module iana-bgp-notification {
       "RFC 4271: A Border Gateway Protocol 4 (BGP-4), Section 6.3.";
   }
 
-  identity open-invalid-network-field {
+  identity update-invalid-network-field {
     base update-message-error;
     description
       "The NLRI field in the UPDATE message is checked for syntactic
@@ -453,7 +457,7 @@ module iana-bgp-notification {
       "RFC 4271: A Border Gateway Protocol 4 (BGP-4), Section 6.3.";
   }
 
-  identity open-malformed-as-path {
+  identity update-malformed-as-path {
     base update-message-error;
     description
       "The AS_PATH attribute is checked for syntactic correctness.

@@ -86,6 +86,10 @@ submodule ietf-bgp-common {
      (https://www.rfc-editor.org/info/rfcXXXX); see the RFC itself
      for full legal notices.
 
+     All revisions of IETF and IANA published modules can be found at
+     the 'YANG Parameters' registry group:
+     <https://www.iana.org/assignments/yang-parameters>.
+
      The key words 'MUST', 'MUST NOT', 'REQUIRED', 'SHALL', 'SHALL
      NOT', 'SHOULD', 'SHOULD NOT', 'RECOMMENDED', 'NOT RECOMMENDED',
      'MAY', and 'OPTIONAL' in this document are to be interpreted as
@@ -316,7 +320,7 @@ submodule ietf-bgp-common {
           "This is the value of the instability metric at which a
            suppressed route becomes unsuppressed if it is reachable
            but currently suppressed. The value assigned to
-           reuse-below must be less than suppress-above.";
+           reuse-above must be less than suppress-above.";
       }
       leaf max-flap {
         type decimal64 {
@@ -421,9 +425,6 @@ submodule ietf-bgp-common {
       description
         "Advertise inactive routes to external peers.  The default
          is to only advertise active routes.";
-      reference
-        "I-D.ietf-idr-best-external: Advertisement of the best
-         external route in BGP.";
     }
 
     uses add-paths;
@@ -680,7 +681,9 @@ submodule ietf-bgp-common {
             "When enabled allows BGP to use MED and IGP values
              defined below to determine the optimal route.";
           reference
-            "RFC 4451: BGP MED Considerations.";
+            "RFC 4451: BGP MED Considerations, Section 4.1
+             (IGP-derived MED values; the MED-plus-IGP computation
+             itself is not defined there).";
         }
         leaf igp-multiplier {
           type uint16;
@@ -688,7 +691,9 @@ submodule ietf-bgp-common {
           description
             "Specifies an IGP cost multiplier.";
           reference
-            "RFC 4451: BGP MED Considerations.";
+            "RFC 4451: BGP MED Considerations, Section 4.1
+             (IGP-derived MED values; the MED-plus-IGP computation
+             itself is not defined there).";
         }
         leaf med-multiplier {
           type uint16;
@@ -696,7 +701,9 @@ submodule ietf-bgp-common {
           description
             "Specifies a MED multiplier.";
           reference
-            "RFC 4451: BGP MED Considerations.";
+            "RFC 4451: BGP MED Considerations, Section 4.1
+             (IGP-derived MED values; the MED-plus-IGP computation
+             itself is not defined there).";
         }
         description
           "The med-plus-igp option enables BGP to use the sum of

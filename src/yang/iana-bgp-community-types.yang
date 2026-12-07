@@ -11,7 +11,7 @@ module iana-bgp-community-types {
   }
 
   organization
-    "IANA";
+    "Internet Assigned Numbers Authority (IANA)";
   contact
     "Internet Assigned Numbers Authority
 
@@ -50,6 +50,10 @@ module iana-bgp-community-types {
 
      The most recent version of this YANG module is available at
      <https://www.iana.org/assignments/iana-bgp-community-types>.
+
+     All revisions of IETF and IANA published modules can be found at
+     the 'YANG Parameters' registry group:
+     <https://www.iana.org/assignments/yang-parameters>.
 
      The key words 'MUST', 'MUST NOT', 'REQUIRED', 'SHALL', 'SHALL
      NOT', 'SHOULD', 'SHOULD NOT', 'RECOMMENDED', 'NOT RECOMMENDED',
@@ -204,8 +208,8 @@ module iana-bgp-community-types {
   typedef bgp-ipv6-ext-community-raw-type {
     type string {
       pattern 'ipv6-raw:'
-            + '([0-9A-Fa-f][0-9A-Fa-f]:){19}'
-            + '[0-9A-Fa-f][0-9A-Fa-f]';
+            + '([0-9A-F][0-9A-F]:){19}'
+            + '[0-9A-F][0-9A-F]';
     }
     description
       "Raw IPv6 extended community value encoded as
@@ -384,8 +388,8 @@ module iana-bgp-community-types {
   typedef bgp-ext-community-raw-type {
     type string {
       pattern 'raw:'
-            + '([0-9A-Fa-f][0-9A-Fa-f]:){7}'
-            + '[0-9A-Fa-f][0-9A-Fa-f]';
+            + '([0-9A-F][0-9A-F]:){7}'
+            + '[0-9A-F][0-9A-F]';
     }
     description
       "Raw extended community value encoded as

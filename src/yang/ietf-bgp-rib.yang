@@ -11,7 +11,7 @@ submodule ietf-bgp-rib {
   import iana-bgp-afi-safi-types {
     prefix bast;
     reference
-      "RFC XXXX: YANG Model for Border Gateway Protocol (BGP-4).";
+      "IANA_FOO_URL_With_REV";
   }
   import ietf-bgp-types {
     prefix ibt;
@@ -99,6 +99,10 @@ submodule ietf-bgp-rib {
      This version of this YANG module is part of RFC XXXX
      (https://www.rfc-editor.org/info/rfcXXXX); see the RFC itself
      for full legal notices.
+
+     All revisions of IETF and IANA published modules can be found at
+     the 'YANG Parameters' registry group:
+     <https://www.iana.org/assignments/yang-parameters>.
 
      The key words 'MUST', 'MUST NOT', 'REQUIRED', 'SHALL', 'SHALL
      NOT', 'SHOULD', 'SHOULD NOT', 'RECOMMENDED', 'NOT RECOMMENDED',

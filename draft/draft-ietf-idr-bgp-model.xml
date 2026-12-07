@@ -147,8 +147,7 @@
         target="RFC5065">Autonomous System Confederations for BGP
         </xref>, <xref target="RFC2439">BGP Route Flap Damping
         </xref>, <xref target="RFC4724">Graceful Restart Mechanism for
-        BGP </xref>, <xref target="RFC6811">BGP Prefix Origin
-        Validation </xref>, and <xref target="RFC7911">Advertisement
+        BGP </xref>, and <xref target="RFC7911">Advertisement
         of Multiple Paths in BGP</xref>. It attempts to make the model
         extensible by using identities for well known standard
         community types, and the use of "raw" string to support new
@@ -164,7 +163,7 @@
         <t>The model conforms to the <xref target="RFC8342">NMDA</xref>
         architecture. It has support for securing BGP sessions using <xref
         target="RFC5925">TCP-AO</xref> or TCP-MD5, and for configuring <xref
-        target="RFC5880">Bidirectional Forward Detection (BFD) </xref> for
+        target="RFC5880">Bidirectional Forwarding Detection (BFD) </xref> for
         fast next hop liveliness checking.</t>
 
         <t>For the base BGP features, the focus of the model described in this
@@ -213,6 +212,9 @@
         <t>RFC XXXX, where XXXX is the number assigned to this document at the
         time of publication.</t>
 
+        <t>IANA_FOO_URL_With_REV should be replaced with the stable IANA
+        publication point for each new module.</t>
+
         <t>YYYY-MM-DD with the actual date of the publication of this
         document.</t>
       </section>
@@ -237,7 +239,7 @@
 
           <c>BFD</c>
 
-          <c>Bidirectional Forward Detection</c>
+          <c>Bidirectional Forwarding Detection</c>
 
           <c>NLRI</c>
 
@@ -291,12 +293,12 @@
           of BGP operations.</t>
         </list></t>
 
-	<t>
-	  These modules also make use of standard Internet types, such
-	  as IP addresses and prefixes, autonomous system numbers,
-	  etc., defined in <xref target="RFC9911">Common YANG Data
-	  Types </xref>.
-	</t>
+        <t>
+          These modules also make use of standard Internet types, such
+          as IP addresses and prefixes, autonomous system numbers,
+          etc., defined in <xref target="RFC9911">Common YANG Data
+          Types </xref>.
+        </t>
 
       <section anchor="overview.protocol" title="BGP protocol configuration">
         <t>The BGP protocol configuration model is organized hierarchically,
@@ -356,8 +358,11 @@ INSERT_TEXT_FROM_FILE(../bin/ietf-bgp@YYYY-MM-DD-sub-tree.txt)
         common configuration and state options are included - further work is
         expected to add additional parameters to this area of the model.</t>
 
-        <t>The model supports ipv4-unicast and ipv6-unicast address-families
-        and defers the remaining AFI/SAFI to other or future drafts:</t>
+        <t>The model supports ipv4-unicast and ipv6-unicast address-families.
+        Additional address-families for other defined AFI/SAFIs have
+        configuration containers defined in this model for future
+        extensibility. That work is deferred to other documents.
+        (See <xref target="adding-afi-safi"/>.)</t>
 
         <figure>
           <artwork><![CDATA[
@@ -494,25 +499,31 @@ INSERT_TEXT_FROM_FILE(../bin/ietf-bgp@YYYY-MM-DD-rib-tree.txt)
     </section>
 
     <section title="Security Considerations">
-      <t>The YANG module specified in this document defines a schema for data
-      that is designed to be accessed via network management protocols such as
-      <xref target="RFC6241">NETCONF</xref> or <xref
-      target="RFC8040">RESTCONF</xref>. The lowest NETCONF layer is the secure
-      transport layer, and the mandatory-to-implement secure transport is
-      <xref target="RFC6242">Secure Shell (SSH)</xref>. The lowest RESTCONF
-      layer is HTTPS, and the mandatory-to-implement secure transport is <xref
-      target="RFC9846">TLS</xref>. The <xref target="RFC8341">NETCONF Access
-      Control Model (NACM) </xref> provides the means to restrict access for
-      particular NETCONF or RESTCONF users to a preconfigured subset of all
-      available NETCONF or RESTCONF protocol operations and content.</t>
+      <t>This section is modeled after the template described in
+      <xref section="3.7.1" target="RFC9907"/>.</t>
+
+      <t>The "ietf-bgp" YANG module and "ietf-bgp-policy" YANG module defines a
+      data models that are designed to
+      be accessed via YANG-based management protocols, such as the Network
+      Configuration Protocol (NETCONF) <xref target="RFC6241"/> and RESTCONF
+      <xref target="RFC8040"/>. These YANG-based management protocols (1) have
+      to use a secure transport layer (e.g., SSH <xref target="RFC4253"/>, TLS
+      <xref target="RFC9846"/>, and QUIC <xref target="RFC9000"/>) and (2) have
+      to use mutual authentication (e.g., for SSH, the SSH Authentication
+      Protocol <xref target="RFC4252"/>).  The Network Configuration Access
+      Control Model (NACM) <xref target="RFC8341"/> provides the means to
+      restrict access for particular NETCONF or RESTCONF users to a
+      preconfigured subset of all available NETCONF or RESTCONF protocol
+      operations and content.</t>
 
       <t>There are a number of data nodes defined in this YANG module that are
-      writable/creatable/deletable (i.e., config true, which is the default).
-      These data nodes may be considered sensitive or vulnerable in some
-      network environments. Write operations (e.g., edit-config) to these data
-      nodes without proper protection can have a negative effect on network
-      operations. Some of the subtrees and data nodes and their
-      sensitivity/vulnerability are described here.</t>
+      writable/creatable/deletable (i.e., "config true", which is the default).
+      All writable data nodes are likely to be reasonably sensitive or
+      vulnerable in some network environments. Write operations (e.g.,
+      edit-config) and delete operations to these data nodes without proper
+      protection or authentication can have a negative effect on network
+      operations. The following subtrees and data nodes have particular
+      sensitivities/vulnerabilities:</t>
 
       <ul>
       <li>The attribute 'as'. If a user is allowed to change this attribute, it
@@ -561,8 +572,8 @@ INSERT_TEXT_FROM_FILE(../bin/ietf-bgp@YYYY-MM-DD-rib-tree.txt)
       <t>Some of the readable data nodes in this YANG module may be considered
       sensitive or vulnerable in some network environments. It is thus
       important to control read access (e.g., via get, get-config, or
-      notification) to these data nodes. Some of the subtrees and data nodes
-      and their sensitivity/vulnerability are:</t>
+      notification) to these data nodes. Specifically, the following subtrees
+      and data nodes have particular sensitivities/vulnerabilities:</t>
 
       <ul>
       <li> The list of neighbors, and their attributes. Allowing a user to
@@ -575,24 +586,37 @@ INSERT_TEXT_FROM_FILE(../bin/ietf-bgp@YYYY-MM-DD-rib-tree.txt)
       communities, and large communities. Being able to read the contents of
       this container will allow a malicious user to understand how the system
       decides how to route a packet, and thus try to affect a change.</li>
+
+      <li>This module defines a container, 'secure-session' providing
+      configuration for BGP peering session transport security.
+      Improper operational exposure of the content of these nodes can
+      compromise the transport security of BGP peering sessions.</li>
       </ul>
 
-      <t>Some of the RPC operations in this YANG module may be considered
-      sensitive or vulnerable in some network environments. It is thus
-      important to control access to these operations. These are the
-      operations and their sensitivity/vulnerability:</t>
+      <t>Some of the action operations in this YANG module may be
+      considered sensitive or vulnerable in some network environments. It is
+      thus important to control access to these operations. Specifically, the
+      following operations have particular sensitivities/vulnerabilities:</t>
 
       <ul>
-      <li> The model allows for routes to be cleared using the 'clear' RPC
-      operations, causing the entire RIB table to be cleared.</li>
+      <li> The model allows for routes to be cleared using the 'clear' action,
+      causing the entire RIB table to be cleared.</li>
 
-      <li> The model allows for statistics to be cleared by the 'clear' RPC
-      operation, causing all the individual statistics to be cleared.</li>
+      <li> The model allows for statistics to be cleared by the 'clear' action,
+      causing all the individual statistics to be cleared.</li>
 
       <li> The model also allows for neighbors that have been learnt by the
-      system to be cleared by using the 'clear' RPC operation.  This results
+      system to be cleared by using the 'clear' action.  This results
       in a session bounce and all of the routes being cleared and re-learned.</li>
       </ul>
+
+      <t>This YANG module uses groupings from other YANG modules that define
+      nodes that may be considered sensitive or vulnerable in network
+      environments.  Refer to the Security Considerations of
+      <xref target="RFC9067"/> and <xref target="RFC9314"/> for information as
+      to which nodes may be considered sensitive or vulnerable in network
+      environments.</t>
+
 
       <t><xref target="RFC7454">BGP OPSEC</xref> describes several
       policies that can be used to secure BGP. In particular, it
@@ -610,19 +634,19 @@ INSERT_TEXT_FROM_FILE(../bin/ietf-bgp@YYYY-MM-DD-rib-tree.txt)
 
       <section title="URI Registration">
         <t>Following the format in the <xref target="RFC3688">IETF XML
-        registry</xref> [RFC3688], the following registration is requested to
+        registry</xref>, the following registration is requested to
         be made: <figure>
             <artwork><![CDATA[
             URI:urn:ietf:params:xml:ns:yang:ietf-bgp
             URI:urn:ietf:params:xml:ns:yang:ietf-bgp-community-types
             URI:urn:ietf:params:xml:ns:yang:ietf-bgp-policy
+            URI:urn:ietf:params:xml:ns:yang:ietf-bgp-session-security
             URI:urn:ietf:params:xml:ns:yang:ietf-bgp-types
-            URI:urn:ietf:params:xml:ns:yang:iana-bgp-community-types
             URI:urn:ietf:params:xml:ns:yang:iana-bgp-afi-safi-types
             URI:urn:ietf:params:xml:ns:yang:iana-bgp-capabilities
+            URI:urn:ietf:params:xml:ns:yang:iana-bgp-community-types
             URI:urn:ietf:params:xml:ns:yang:iana-bgp-notification
             URI:urn:ietf:params:xml:ns:yang:iana-bgp-rib-types
-            URI:urn:ietf:params:xml:ns:yang:iana-bgp-session-security
             ]]></artwork>
           </figure></t>
 
@@ -631,7 +655,7 @@ INSERT_TEXT_FROM_FILE(../bin/ietf-bgp@YYYY-MM-DD-rib-tree.txt)
       </section>
 
       <section title="YANG Module Name Registration">
-        <t>This document registers 17 YANG modules in the YANG Module
+        <t>This document registers 18 YANG modules in the YANG Module
         Names registry <xref target="RFC6020">YANG</xref>.</t>
 
         <t>
@@ -722,7 +746,7 @@ INSERT_TEXT_FROM_FILE(../bin/ietf-bgp@YYYY-MM-DD-rib-tree.txt)
             maintained by IANA: N
             reference: RFC XXXX
 
-            name: ietf-bgp-neighbors
+            name: ietf-bgp-neighbor
             belongs to: ietf-bgp
             maintained by IANA: N
             reference: RFC XXXX
@@ -1272,8 +1296,8 @@ INSERT_TEXT_FROM_FILE(../bin/ietf-bgp@YYYY-MM-DD-rib-tree.txt)
       <li><xref target="RFC5492">Capabilities Advertisement with BGP-4</xref></li>
       <li><xref target="RFC5668">4-Octet AS Specific BGP Extended Community</xref></li>
       <li><xref target="RFC5701">IPv6 Address Specific BGP Extended Community Attribute</xref></li>
-      <li><xref target="RFC5880">Bidirectional Forward Detection (BFD)</xref></li>
-      <li><xref target="RFC5881">Bidirectional Forward Detection for IPv4 and IPv6 (Single Hop)</xref></li>
+      <li><xref target="RFC5880">Bidirectional Forwarding Detection (BFD)</xref></li>
+      <li><xref target="RFC5881">Bidirectional Forwarding Detection for IPv4 and IPv6 (Single Hop)</xref></li>
       <li><xref target="RFC5883">Bidirectional Forwarding Detection (BFD) for Multihop Paths</xref></li>
       <li><xref target="RFC5925">The TCP Authentication Option</xref></li>
       <li><xref target="RFC6514">BGP Encodings and Procedures for Multicast in MPLS/BGP IP VPNs</xref></li>
@@ -1295,9 +1319,9 @@ INSERT_TEXT_FROM_FILE(../bin/ietf-bgp@YYYY-MM-DD-rib-tree.txt)
       <li><xref target="RFC8343">A YANG Data Model for Interface Management</xref></li>
       <li><xref target="RFC8538">Notification Message Support for BGP Graceful Restart</xref></li>
       <li><xref target="RFC9067">A YANG Data Model for Routing Policy</xref></li>
-      <li><xref target="RFC9127">YANG Data Model for Bidirectional Forward Detection</xref></li>
+      <li><xref target="RFC9127">YANG Data Model for Bidirectional Forwarding Detection</xref></li>
       <li><xref target="RFC9293">Transmission Control Protocol</xref></li>
-      <li><xref target="RFC9314">YANG Data Model for Bidirectional Forward Detection</xref></li>
+      <li><xref target="RFC9314">YANG Data Model for Bidirectional Forwarding Detection</xref></li>
       <li><xref target="RFC9384">A BGP Cease Notification Subcode For Bidirectional Forwarding Detection (BFD)</xref></li>
       <li><xref target="RFC9648">YANG Model for Transmission Control Protocol (TCP) Configuration</xref></li>
       <li><xref target="I-D.ietf-netmod-yang-semver">YANG Semantic Versioning</xref></li>
@@ -1501,6 +1525,9 @@ INSERT_TEXT_FROM_FILE(../bin/submodules/ietf-bgp-session-security@YYYY-MM-DD.yan
 
       <t>Adrian Farrel provided review of the AS_PATH regular expression
       ABNF.</t>
+
+      <t>Ketan Talaulikar contributed to the quality of this document as part
+      of his routing area director review.</t>
     </section>
   </middle>
 
@@ -1512,9 +1539,13 @@ INSERT_TEXT_FROM_FILE(../bin/submodules/ietf-bgp-session-security@YYYY-MM-DD.yan
 
       <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.2439.xml"/>
 
+      <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.2545.xml"/>
+
       <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.2918.xml"/>
 
       <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.3688.xml"/>
+
+      <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.3765.xml"/>
 
       <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.4271.xml"/>
 
@@ -1524,7 +1555,11 @@ INSERT_TEXT_FROM_FILE(../bin/submodules/ietf-bgp-session-security@YYYY-MM-DD.yan
 
       <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.4364.xml"/>
 
+      <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.4451.xml"/>
+
       <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.4456.xml"/>
+
+      <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.4486.xml"/>
 
       <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.4659.xml"/>
 
@@ -1556,8 +1591,6 @@ INSERT_TEXT_FROM_FILE(../bin/submodules/ietf-bgp-session-security@YYYY-MM-DD.yan
 
       <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.6241.xml"/>
 
-      <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.6242.xml"/>
-
       <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.6286.xml"/>
 
       <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.6514.xml"/>
@@ -1565,8 +1598,6 @@ INSERT_TEXT_FROM_FILE(../bin/submodules/ietf-bgp-session-security@YYYY-MM-DD.yan
       <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.6608.xml"/>
 
       <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.6793.xml"/>
-
-      <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.6811.xml"/>
 
       <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.6996.xml"/>
 
@@ -1598,6 +1629,8 @@ INSERT_TEXT_FROM_FILE(../bin/submodules/ietf-bgp-session-security@YYYY-MM-DD.yan
 
       <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.8277.xml"/>
 
+      <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.8294.xml"/>
+
       <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.8341.xml"/>
 
       <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.8343.xml"/>
@@ -1612,13 +1645,15 @@ INSERT_TEXT_FROM_FILE(../bin/submodules/ietf-bgp-session-security@YYYY-MM-DD.yan
 
       <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.8538.xml"/>
 
+      <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.9000.xml"/>
+
       <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.9067.xml"/>
 
       <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.9907.xml"/>
 
-      <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.9127.xml"/>
-
       <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.9293.xml"/>
+
+      <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.9234.xml"/>
 
       <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.9314.xml"/>
 
@@ -1634,11 +1669,15 @@ INSERT_TEXT_FROM_FILE(../bin/submodules/ietf-bgp-session-security@YYYY-MM-DD.yan
     </references>
 
     <references title="Informative references">
+      <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.1191.xml"/>
+
       <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.2622.xml"/>
 
-      <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.3765.xml"/>
+      <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.4252.xml"/>
 
-      <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.4451.xml"/>
+      <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.4253.xml"/>
+
+      <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.4301.xml"/>
 
       <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.5082.xml"/>
 
@@ -1648,7 +1687,11 @@ INSERT_TEXT_FROM_FILE(../bin/submodules/ietf-bgp-session-security@YYYY-MM-DD.yan
 
       <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.7454.xml"/>
 
+      <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.8340.xml"/>
+
       <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.8342.xml"/>
+
+      <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.9127.xml"/>
 
       <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.9774.xml"/>
     </references>
@@ -1754,14 +1797,14 @@ INSERT_TEXT_FROM_FILE(../src/yang/example-bgp-configuration-a.1.6.xml,68)
         updates have the same community values as specified in the
         community list.</t>
         <t>The topology in this example consists of three routers,
-        R1, R2, and R3, configured with AS value of 1, 2 and 3 
+        R1, R2, and R3, configured with AS value of 64496, 64497, and 64498
         respectively. R1 advertises 5 prefixes to R2 and R3, as
         shown below.</t>
         <ul spacing="normal" indent="3">
-          <li>1.1.1.1/32 and 2.2.2.2/32 with community 11:11</li>
-          <li>3.3.3.3/32 and 4.4.4.4/32 with community 11:11 and
+          <li>192.0.2.1/32 and 192.0.2.5/32 2.2.2.2/32 with community 11:11</li>
+          <li>192.0.2.9/32 and 192.0.2.13/32 with community 11:11 and
           22:22</li>
-          <li>5.5.5.5/32 with community 33.33</li>
+          <li>192.0.2.17/32 with community 33.33</li>
         </ul>
         <t>Route Policy TO_R2 defines the policy that R1 uses in route
         updates towards R2. It consists of three statements, statement
@@ -1816,7 +1859,7 @@ INSERT_TEXT_FROM_FILE(../src/yang/example-bgp-configuration-a.1.5.xml,68)
         the versions used in this document and may need to be updated
         to match locally available module versions.</t>
 
-        <t>To validate example A.1.3 (configuration data):</t>
+        <t>To validate example <xref target="vrf-configuration-example"/> (configuration data):</t>
         <figure>
           <artwork>
 yanglint -ii -t config -x sm-data.xml \
@@ -1832,8 +1875,9 @@ yanglint -ii -t config -x sm-data.xml \
           </artwork>
         </figure>
 
-        <t>To validate example A.1.6 (configuration and operational
-        state data):</t>
+        <t>To validate example 
+           <xref target="schema-mount-configuration-example"/>
+           (configuration and operational state data):</t>
         <figure>
           <artwork>
 yanglint -ii -t get -x sm-data.xml \
@@ -1858,7 +1902,7 @@ INSERT_TEXT_FROM_FILE(../src/yang/sm-data.xml,68)
       </section>
     </section>
 
-    <section title="How to add a new AFI and Augment a Module">
+    <section anchor="adding-afi-safi" title="How to add a new AFI and Augment a Module">
       <t>This section explains how a new AFI can be defined in a new module
       and how that module can then be augmented. Assume that the new AFI being
       defined is called 'foo' which extends the base identity of
@@ -2022,11 +2066,11 @@ INSERT_TEXT_FROM_FILE(../bin/ietf-bgp-policy@YYYY-MM-DD-tree.txt)
       </section>
       <section title="Matching AS_PATH Segment Types in AS_PATH Regular
        Expressions">
-        <t>There are no deployed implementations of BGP AS_PATH regular
-        expression matches that permit matching of AS_PATH segment types.  Known
-        implementations simply ignore the segment types for their internal
-        representation strings used by that implementation's regular
-        expression.  While this would seem to be problematic, and may create
+        <t>Known deployed implementations of BGP AS_PATH regular expression
+        matching do not expose AS_PATH segment types as tokens of the
+        expression. They ignore the segment types in the internal string
+        representation that their regular expressions are matched against.
+        While this would seem to be problematic, and may create
         difficulties in some specific scenarios, the following reasons have
         mitigated this consideration over the years:</t>
 
@@ -2096,12 +2140,12 @@ ASN = ; A 32-bit unsigned integer 1..4294967295
     ("1"/"2"/"3"/"4"/"5"/"6"/"7"/"8"/"9") 0*8<DIGIT> /
     ("1"/"2"/"3") 9<DIGIT> /
     "4"        ("0"/"1") 8<DIGIT> /
-    "42"       ("0"/"1"/"2"/"3"/"4"/"5"/"6"/"7"/"8") 7<DIGIT>
+    "42"       ("0"/"1"/"2"/"3"/"4"/"5"/"6"/"7"/"8") 7<DIGIT> /
     "429"      ("0"/"1"/"2"/"3") 6<DIGIT> /
-    "4294"     ("0"/"1"/"2"/"3"/"4"/"5"/"6"/"7"/"8") 5<DIGIT>
+    "4294"     ("0"/"1"/"2"/"3"/"4"/"5"/"6"/"7"/"8") 5<DIGIT> /
     "42949"    ("0"/"1"/"2"/"3"/"4"/"5") 4<DIGIT> /
     "429496"   ("0"/"1"/"2"/"3"/"4"/"5"/"6") 3<DIGIT> /
-    "4294967"  ("0"/"1") 2<DIGIT>
+    "4294967"  ("0"/"1") 2<DIGIT> /
     "4294972"  ("0"/"1"/"2"/"3"/"4"/"5"/"6"/"7"/"8") <DIGIT> /
     "42949729" ("0"/"1"/"2"/"3"/"4"/"5")
 
@@ -2163,7 +2207,10 @@ NEG = "^" ; Negate set contents
     <section title="Initial Version of iana-bgp-notification YANG Module">
       <t><strong>RFC Editor: This appendix MUST be removed before
       publication.  Replace all occurrences of "RFC XXXX" with the RFC
-      number assigned to this document.</strong></t>
+      number assigned to this document.
+      IANA_FOO_URL_With_REV should be replaced with the stable IANA publication
+      point for each new module.
+      </strong></t>
       <t>This appendix contains the initial version of the
       "iana-bgp-notification" YANG module, provided here solely to allow
       verification of correctness prior to publication.  The authoritative
@@ -2181,7 +2228,10 @@ INSERT_TEXT_FROM_FILE(../bin/submodules/iana-bgp-notification@YYYY-MM-DD.yang)
     <section title="Initial Version of iana-bgp-capabilities YANG Module">
       <t><strong>RFC Editor: This appendix MUST be removed before
       publication.  Replace all occurrences of "RFC XXXX" with the RFC
-      number assigned to this document.</strong></t>
+      number assigned to this document.
+      IANA_FOO_URL_With_REV should be replaced with the stable IANA publication
+      point for each new module.
+      </strong></t>
       <t>This appendix contains the initial version of the
       "iana-bgp-capabilities" YANG module, provided here solely to allow
       verification of correctness prior to publication.  The authoritative
@@ -2199,7 +2249,10 @@ INSERT_TEXT_FROM_FILE(../bin/iana-bgp-capabilities@YYYY-MM-DD.yang)
     <section title="Initial Version of iana-bgp-afi-safi-types YANG Module">
       <t><strong>RFC Editor: This appendix MUST be removed before
       publication.  Replace all occurrences of "RFC XXXX" with the RFC
-      number assigned to this document.</strong></t>
+      number assigned to this document.
+      IANA_FOO_URL_With_REV should be replaced with the stable IANA publication
+      point for each new module.
+      </strong></t>
       <t>This appendix contains the initial version of the
       "iana-bgp-afi-safi-types" YANG module, provided here solely to allow
       verification of correctness prior to publication.  The authoritative
@@ -2217,7 +2270,10 @@ INSERT_TEXT_FROM_FILE(../bin/iana-bgp-afi-safi-types@YYYY-MM-DD.yang)
     <section title="Initial Version of iana-bgp-community-types YANG Module">
       <t><strong>RFC Editor: This appendix MUST be removed before
       publication.  Replace all occurrences of "RFC XXXX" with the RFC
-      number assigned to this document.</strong></t>
+      number assigned to this document.
+      IANA_FOO_URL_With_REV should be replaced with the stable IANA publication
+      point for each new module.
+      </strong></t>
       <t>This appendix contains the initial version of the
       "iana-bgp-community-types" YANG module, provided here solely to allow
       verification of correctness prior to publication.  The authoritative
@@ -2235,7 +2291,10 @@ INSERT_TEXT_FROM_FILE(../bin/iana-bgp-community-types@YYYY-MM-DD.yang)
     <section title="Initial Version of iana-bgp-rib-types YANG Module">
       <t><strong>RFC Editor: This appendix MUST be removed before
       publication.  Replace all occurrences of "RFC XXXX" with the RFC
-      number assigned to this document.</strong></t>
+      number assigned to this document.
+      IANA_FOO_URL_With_REV should be replaced with the stable IANA publication
+      point for each new module.
+      </strong></t>
       <t>This appendix contains the initial version of the
       "iana-bgp-rib-types" YANG module, provided here solely to allow
       verification of correctness prior to publication.  The authoritative

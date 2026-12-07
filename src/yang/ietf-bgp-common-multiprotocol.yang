@@ -7,7 +7,7 @@ submodule ietf-bgp-common-multiprotocol {
   import iana-bgp-afi-safi-types {
     prefix bast;
     reference
-      "RFC XXXX: YANG Model for Border Gateway Protocol (BGP-4).";
+      "IANA_FOO_URL_With_REV";
   }
   import ietf-routing-types {
     prefix rt-types;
@@ -54,6 +54,10 @@ submodule ietf-bgp-common-multiprotocol {
      This version of this YANG module is part of RFC XXXX
      (https://www.rfc-editor.org/info/rfcXXXX); see the RFC itself
      for full legal notices.
+
+     All revisions of IETF and IANA published modules can be found at
+     the 'YANG Parameters' registry group:
+     <https://www.iana.org/assignments/yang-parameters>.
 
      The key words 'MUST', 'MUST NOT', 'REQUIRED', 'SHALL', 'SHALL
      NOT', 'SHOULD', 'SHOULD NOT', 'RECOMMENDED', 'NOT RECOMMENDED',
@@ -132,6 +136,12 @@ submodule ietf-bgp-common-multiprotocol {
     leaf enabled {
       type boolean;
       must ". = ../../../../graceful-restart/enabled";
+      must "not(.) or ../../../../graceful-restart/enabled" {
+        error-message
+          "Graceful restart for an AFI/SAFI requires graceful restart
+           to be enabled for the containing instance, peer-group or
+           neighbor.";
+      }
       default "false";
       description
         "This leaf indicates whether graceful-restart is enabled for
@@ -251,7 +261,7 @@ submodule ietf-bgp-common-multiprotocol {
       when "derived-from-or-self(../name, " +
            "'bast:l3vpn-ipv4-multicast')" {
         description
-          "Include this container for multicast IPv6 L3VPN specific
+          "Include this container for multicast IPv4 L3VPN specific
            configuration";
       }
       description
@@ -357,13 +367,5 @@ submodule ietf-bgp-common-multiprotocol {
     // placeholder -- specific configuration options that are
     // generic across L2VPN address families
     uses mp-all-afi-safi-common;
-  }
-
-  // Config groupings for common groups
-
-  grouping mp-all-afi-safi-common-prefix-limit-config {
-    description
-      "Configuration parameters relating to prefix-limits for an
-       AFI-SAFI";
   }
 }

@@ -18,7 +18,7 @@ module ietf-bgp-policy {
   import iana-bgp-afi-safi-types {
     prefix bast;
     reference
-      "RFC XXXX: YANG Model for Border Gateway Protocol (BGP-4).";
+      "IANA_FOO_URL_With_REV";
   }
   import ietf-bgp-types {
     prefix ibt;
@@ -28,7 +28,7 @@ module ietf-bgp-policy {
   import iana-bgp-community-types {
     prefix bct;
     reference
-      "RFC XXXX: YANG Model for Border Gateway Protocol (BGP-4).";
+      "IANA_FOO_URL_With_REV";
   }
   import ietf-bgp-community-types {
     prefix ibct;
@@ -70,6 +70,10 @@ module ietf-bgp-policy {
      This version of this YANG module is part of RFC XXXX
      (https://www.rfc-editor.org/info/rfcXXXX); see the RFC itself
      for full legal notices.
+
+     All revisions of IETF and IANA published modules can be found at
+     the 'YANG Parameters' registry group:
+     <https://www.iana.org/assignments/yang-parameters>.
 
      The key words 'MUST', 'MUST NOT', 'REQUIRED', 'SHALL', 'SHALL
      NOT', 'SHOULD', 'SHOULD NOT', 'RECOMMENDED', 'NOT RECOMMENDED',
@@ -729,6 +733,7 @@ module ietf-bgp-policy {
 
         leaf options {
           type bgp-set-community-option-type;
+          default "replace";
           description
             "Options for modifying the community attribute with
              the specified values.  These options apply to both
@@ -775,6 +780,7 @@ module ietf-bgp-policy {
 
         leaf options {
           type bgp-set-community-option-type;
+          default "replace";
           description
             "Options for modifying the community attribute with
              the specified values.  These options apply to both
@@ -818,6 +824,7 @@ module ietf-bgp-policy {
 
         leaf options {
           type bgp-set-community-option-type;
+          default "replace";
           description
             "Options for modifying the community attribute with
              the specified values.  These options apply to both
@@ -861,6 +868,7 @@ module ietf-bgp-policy {
 
         leaf options {
           type bgp-set-community-option-type;
+          default "replace";
           description
             "Options for modifying the community attribute with
              the specified values. These options apply to both
@@ -887,7 +895,7 @@ module ietf-bgp-policy {
                    + "large-community-set/name";
               }
               description
-                "References a defined extended community set by
+                "References a defined large community set by
                  name.";
             }
           }
