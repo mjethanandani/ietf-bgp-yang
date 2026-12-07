@@ -425,9 +425,6 @@ submodule ietf-bgp-common {
       description
         "Advertise inactive routes to external peers.  The default
          is to only advertise active routes.";
-      reference
-        "I-D.ietf-idr-best-external: Advertisement of the best
-         external route in BGP.";
     }
 
     uses add-paths;
