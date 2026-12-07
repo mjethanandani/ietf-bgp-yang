@@ -212,8 +212,8 @@
         <t>RFC XXXX, where XXXX is the number assigned to this document at the
         time of publication.</t>
 
-	<t>IANA_FOO_URL_With_REV should be replaced with the stable IANA
-	publication point for each new module.</t>
+        <t>IANA_FOO_URL_With_REV should be replaced with the stable IANA
+        publication point for each new module.</t>
 
         <t>YYYY-MM-DD with the actual date of the publication of this
         document.</t>
@@ -293,12 +293,12 @@
           of BGP operations.</t>
         </list></t>
 
-	<t>
-	  These modules also make use of standard Internet types, such
-	  as IP addresses and prefixes, autonomous system numbers,
-	  etc., defined in <xref target="RFC9911">Common YANG Data
-	  Types </xref>.
-	</t>
+        <t>
+          These modules also make use of standard Internet types, such
+          as IP addresses and prefixes, autonomous system numbers,
+          etc., defined in <xref target="RFC9911">Common YANG Data
+          Types </xref>.
+        </t>
 
       <section anchor="overview.protocol" title="BGP protocol configuration">
         <t>The BGP protocol configuration model is organized hierarchically,
@@ -358,11 +358,11 @@ INSERT_TEXT_FROM_FILE(../bin/ietf-bgp@YYYY-MM-DD-sub-tree.txt)
         common configuration and state options are included - further work is
         expected to add additional parameters to this area of the model.</t>
 
-	<t>The model supports ipv4-unicast and ipv6-unicast address-families.
-	Additional address-families for other defined AFI/SAFIs have
-	configuration containers defined in this model for future
-	extensibility. That work is deferred to other documents. 
-	(See <xref target="adding-afi-safi"/>.)</t>
+        <t>The model supports ipv4-unicast and ipv6-unicast address-families.
+        Additional address-families for other defined AFI/SAFIs have
+        configuration containers defined in this model for future
+        extensibility. That work is deferred to other documents.
+        (See <xref target="adding-afi-safi"/>.)</t>
 
         <figure>
           <artwork><![CDATA[
@@ -2052,7 +2052,7 @@ INSERT_TEXT_FROM_FILE(../bin/ietf-bgp-policy@YYYY-MM-DD-tree.txt)
       </section>
       <section title="Matching AS_PATH Segment Types in AS_PATH Regular
        Expressions">
-	<t>Known deployed implementations of BGP AS_PATH regular expression
+        <t>Known deployed implementations of BGP AS_PATH regular expression
         matching do not expose AS_PATH segment types as tokens of the
         expression. They ignore the segment types in the internal string
         representation that their regular expressions are matched against.
