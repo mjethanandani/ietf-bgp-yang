@@ -137,19 +137,19 @@
         in use across a number of operator network deployments. In
         particular, this model attempts to cover BGP features defined
         in <xref target="RFC4271">BGP</xref>, <xref
-        target="RFC1997">BGP Communities Attribute </xref>, <xref
-        target="RFC4360">BGP Extended Communities Attributes</xref>,
-        <xref target="RFC5701">IPv6 Extended Communities Attributes</xref>,
-        <xref target="RFC8092">BGP Large Communities
-        Attributes</xref>, <xref target="RFC4456">BGP Route
+        target="RFC1997">BGP Communities Attribute</xref>, <xref
+        target="RFC4360">BGP Extended Communities Attribute</xref>,
+        <xref target="RFC5701">IPv6 Address Specific BGP Extended
+        Community Attribute</xref>, <xref target="RFC8092">BGP Large
+        Communities Attribute</xref>, <xref target="RFC4456">BGP Route
         Reflection</xref>, <xref target="RFC4760">Multiprotocol
-        Extensions for BGP-4 </xref>, <xref
-        target="RFC5065">Autonomous System Confederations for BGP
-        </xref>, <xref target="RFC2439">BGP Route Flap Damping
-        </xref>, <xref target="RFC4724">Graceful Restart Mechanism for
-        BGP </xref>, <xref target="RFC6811">BGP Prefix Origin
-        Validation </xref>, and <xref target="RFC7911">Advertisement
-        of Multiple Paths in BGP</xref>. It attempts to make the model
+        Extensions for BGP-4</xref>, <xref
+        target="RFC5065">Autonomous System Confederations for
+        BGP</xref>, <xref target="RFC2439">BGP Route Flap
+        Damping</xref>, <xref target="RFC4724">Graceful Restart
+        Mechanism for BGP</xref>, <xref target="RFC6811">BGP Prefix
+        Origin Validation</xref>, and <xref
+        target="RFC7911">Advertisement of Multiple Paths in BGP</xref>. It attempts to make the model
         extensible by using identities for well known standard
         community types, and the use of "raw" string to support new
         and experimental type definitions.</t>
@@ -224,13 +224,169 @@
           <xref target="RFC8342">Network Management Datastore
           Architecture</xref>, and the
           <xref target="RFC8349">Routing Management model</xref>.
-          BGP terms are as defined in <xref target="RFC4271"/> and
-          <xref target="RFC4760"/>.
+        </t>
+
+        <t>
+          The following terms are defined in
+          <xref target="RFC4271">A Border Gateway Protocol 4
+            (BGP-4)</xref>:
+          Adj-RIB-In, Adj-RIB-Out, Autonomous System (AS), BGP
+          Identifier, BGP speaker, Decision Process, EBGP, external
+          peer, Finite State Machine (FSM), IBGP, internal peer,
+          Loc-RIB, NLRI, and route.  The BGP message types (OPEN,
+          UPDATE, NOTIFICATION, and KEEPALIVE) and the path attributes
+          ORIGIN, AS_PATH, NEXT_HOP, MULTI_EXIT_DISC (MED), LOCAL_PREF,
+          and AGGREGATOR are also as defined in
+          <xref target="RFC4271">A Border Gateway Protocol 4 (BGP-4)</xref>.
+        </t>
+
+        <t>
+          The following terms are defined in the referenced BGP
+          extensions:
+          <list style="hanging">
+            <t hangText="Address Family Identifier (AFI),
+                         Subsequent Address Family Identifier (SAFI):">
+              <xref target="RFC4760">Multiprotocol Extensions for BGP-4</xref>
+            </t>
+
+            <t hangText="Capabilities:">
+              <xref target="RFC5492">Capabilities Advertisement with
+                BGP-4</xref>
+            </t>
+
+            <t hangText="Four-octet AS number:">
+              <xref target="RFC6793">BGP Support for Four-Octet
+                Autonomous System (AS) Number Space</xref>
+            </t>
+
+            <t hangText="Private AS number:">
+              <xref target="RFC6996">Autonomous System (AS) Reservation
+                for Private Use</xref>
+            </t>
+
+            <t hangText="Communities and well-known communities:">
+              <xref target="RFC1997">BGP Communities Attribute</xref>
+            </t>
+
+            <t hangText="Extended communities:">
+              <xref target="RFC4360">BGP Extended Communities
+                Attribute</xref>,
+              <xref target="RFC5701">IPv6 Address Specific BGP Extended
+                Community Attribute</xref>
+            </t>
+
+            <t hangText="Large communities:">
+              <xref target="RFC8092">BGP Large Communities Attribute</xref>
+            </t>
+
+            <t hangText="Route reflector, client, cluster:">
+              <xref target="RFC4456">BGP Route Reflection: An
+                Alternative to Full Mesh Internal BGP (IBGP)</xref>
+            </t>
+
+            <t hangText="ORIGINATOR_ID, CLUSTER_LIST:">
+              <xref target="RFC4456">BGP Route Reflection: An
+                Alternative to Full Mesh Internal BGP (IBGP)</xref>
+            </t>
+
+            <t hangText="Confederation, member-AS:">
+              <xref target="RFC5065">Autonomous System Confederations
+                for BGP</xref>
+            </t>
+
+            <t hangText="Route refresh, enhanced route refresh:">
+              <xref target="RFC2918">Route Refresh Capability for
+                BGP-4</xref>,
+              <xref target="RFC7313">Enhanced Route Refresh Capability
+                for BGP-4</xref>
+            </t>
+
+            <t hangText="Graceful restart, restart time, stale routes:">
+              <xref target="RFC4724">Graceful Restart Mechanism for BGP</xref>
+            </t>
+
+            <t hangText="Route flap damping:">
+              <xref target="RFC2439">BGP Route Flap Damping</xref>
+            </t>
+
+            <t hangText="ADD-PATH, path identifier:">
+              <xref target="RFC7911">Advertisement of Multiple Paths in
+                BGP</xref>
+            </t>
+
+            <t hangText="Treat-as-withdraw, attribute discard:">
+              <xref target="RFC7606">Revised Error Handling for BGP
+                UPDATE Messages</xref>
+            </t>
+
+            <t hangText="Local AS (AS migration):">
+              <xref target="RFC7705">Autonomous System Migration
+                Mechanisms and Their Effects on the BGP AS_PATH
+                Attribute</xref>
+            </t>
+
+            <t hangText="Generalized TTL Security Mechanism (GTSM):">
+              <xref target="RFC5082">The Generalized TTL Security
+                Mechanism (GTSM)</xref>
+            </t>
+
+            <t hangText="Accumulated IGP Metric (AIGP):">
+              <xref target="RFC7311">The Accumulated IGP Metric
+                Attribute for BGP</xref>
+            </t>
+
+            <t hangText="Pre-policy and post-policy Adj-RIB-In:">
+              <xref target="RFC7854">BGP Monitoring Protocol (BMP)</xref>
+            </t>
+
+            <t hangText="Pre-policy and post-policy Adj-RIB-Out:">
+              <xref target="RFC8671">Support for Adj-RIB-Out in the BGP
+                Monitoring Protocol (BMP)</xref>
+            </t>
+          </list>
+        </t>
+
+        <t>
+          The following terms describe features that are common across
+          implementations but are not defined in an RFC:
+          <list style="hanging">
+            <t hangText="Neighbor:">
+              A BGP peer with which the local BGP speaker is configured
+              to establish a session.
+            </t>
+
+            <t hangText="Peer group:">
+              A named set of configuration that applies to every
+              neighbor associated with it.  Configuration for an
+              individual neighbor overrides that of its peer group.
+            </t>
+
+            <t hangText="Dynamic peer:">
+              A neighbor that is not individually configured, whose
+              session is accepted when its source address falls within
+              a configured prefix.
+            </t>
+
+            <t hangText="EBGP multihop:">
+              An EBGP session between peers that are not directly
+              connected.
+            </t>
+
+            <t hangText="Prefix limit:">
+              An upper bound on the number of prefixes accepted from a
+              neighbor.
+            </t>
+
+            <t hangText="Multipath:">
+              Installing more than one best path for the same
+              destination.
+            </t>
+          </list>
         </t>
 
         <t>
           Tree diagrams used in this document follow the notation
-          defined in <xref target="RFC8340"/>.
+          defined in <xref target="RFC8340">YANG Tree Diagrams</xref>.
         </t>
 
         <t>The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT",
@@ -1269,20 +1425,20 @@ INSERT_TEXT_FROM_FILE(../bin/ietf-bgp@YYYY-MM-DD-rib-tree.txt)
       <t>The YANG model can be subdivided between the main module for
       base items, types, and policy module. It references:
       <ul>
-      <li><xref target="RFC1997">BGP Communities Attribute </xref></li>
+      <li><xref target="RFC1997">BGP Communities Attribute</xref></li>
       <li><xref target="RFC2918">Route Refresh Capability for BGP-4</xref></li>
       <li><xref target="RFC3765">NOPEER Community for BGP</xref></li>
       <li><xref target="RFC4271">A Border Gateway Protocol 4 (BGP-4)</xref></li>
       <li><xref target="RFC4273">Definitions of Managed Objects for BGP-4</xref></li>
-      <li><xref target="RFC4360">BGP Extended Communities Attributes</xref></li>
+      <li><xref target="RFC4360">BGP Extended Communities Attribute</xref></li>
       <li><xref target="RFC4364">BGP/MPLS IP Virtual Private Networks (VPNs)</xref></li>
       <li><xref target="RFC4451">BGP MED Considerations</xref></li>
       <li><xref target="RFC4456">BGP Route Reflection</xref></li>
       <li><xref target="RFC4659">BGP-MPLS IP Virtual Private Network (VPN) Extension for IPv6 VPN</xref></li>
       <li><xref target="RFC4724">Graceful Restart Mechanism for BGP</xref></li>
-      <li><xref target="RFC4760">Multiprotocol Extentions for BGP-4</xref></li>
+      <li><xref target="RFC4760">Multiprotocol Extensions for BGP-4</xref></li>
       <li><xref target="RFC4761">Virtual Private LAN Service (VPLS) Using BGP for Auto-Discovery and Signaling</xref></li>
-      <li><xref target="RFC5065">Autonomous System Configuration for BGP</xref></li>
+      <li><xref target="RFC5065">Autonomous System Confederations for BGP</xref></li>
       <li><xref target="RFC5082">The Generalized TTL Security Mechanism (GTSM)</xref></li>
       <li><xref target="RFC5492">Capabilities Advertisement with BGP-4</xref></li>
       <li><xref target="RFC5668">4-Octet AS Specific BGP Extended Community</xref></li>
@@ -1296,7 +1452,7 @@ INSERT_TEXT_FROM_FILE(../bin/ietf-bgp@YYYY-MM-DD-rib-tree.txt)
       <li><xref target="RFC6608">Subcodes for BGP Finite State Machine Error</xref></li>
       <li><xref target="RFC6793">BGP Support for Four-Octet Autonomous System (AS) Number Space</xref></li>
       <li><xref target="RFC6996">Autonomous System (AS) Reservation for Private Use</xref></li>
-      <li><xref target="RFC7311">AIGP Metric Attribute for BGP</xref></li>
+      <li><xref target="RFC7311">The Accumulated IGP Metric Attribute for BGP</xref></li>
       <li><xref target="RFC7313">Enhanced Route Refresh Capability for BGP-4</xref></li>
       <li><xref target="RFC7432">BGP MPLS-Based Ethernet VPN</xref></li>
       <li><xref target="RFC7454">BGP Operations and Security</xref></li>
@@ -1304,7 +1460,7 @@ INSERT_TEXT_FROM_FILE(../bin/ietf-bgp@YYYY-MM-DD-rib-tree.txt)
       <li><xref target="RFC7705">Autonomous System Migration Mechanisms and Their Effects on the BGP AS_PATH Attribute</xref></li>
       <li><xref target="RFC7854">BGP Monitoring Protocol</xref></li>
       <li><xref target="RFC7911">Advertisement of Multiple Paths in BGP</xref></li>
-      <li><xref target="RFC8092">BGP Large Communities Attributes</xref></li>
+      <li><xref target="RFC8092">BGP Large Communities Attribute</xref></li>
       <li><xref target="RFC8177">YANG Key Chain</xref></li>
       <li><xref target="RFC8277">Carrying Label Information in BGP-4 </xref></li>
       <li><xref target="RFC8343">A YANG Data Model for Interface Management</xref></li>
@@ -1628,6 +1784,8 @@ INSERT_TEXT_FROM_FILE(../bin/submodules/ietf-bgp-session-security@YYYY-MM-DD.yan
       <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.8529.xml"/>
 
       <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.8538.xml"/>
+
+      <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.8671.xml"/>
 
       <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.9067.xml"/>
 
