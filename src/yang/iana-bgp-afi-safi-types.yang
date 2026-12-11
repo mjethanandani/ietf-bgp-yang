@@ -73,7 +73,7 @@ module iana-bgp-afi-safi-types {
     description
       "Base identity type for AFI,SAFI tuples for BGP-4";
     reference
-      "RFC4760: Multiprotocol Extentions for BGP-4.";
+      "RFC4760: Multiprotocol Extensions for BGP-4.";
   }
 
   identity ipv4-unicast {
@@ -81,7 +81,7 @@ module iana-bgp-afi-safi-types {
     description
       "IPv4 unicast (AFI,SAFI = 1,1)";
     reference
-      "RFC4760: Multiprotocol Extentions for BGP-4.";
+      "RFC4760: Multiprotocol Extensions for BGP-4.";
   }
 
   identity ipv4-labeled-unicast {
@@ -97,7 +97,7 @@ module iana-bgp-afi-safi-types {
     description
       "IPv6 unicast (AFI,SAFI = 2,1)";
     reference
-      "RFC4760: Multiprotocol Extentions for BGP-4.";
+      "RFC4760: Multiprotocol Extensions for BGP-4.";
   }
 
   identity ipv6-labeled-unicast {

@@ -78,7 +78,7 @@ module iana-bgp-capabilities {
     description
       "Multi-protocol extensions to BGP.";
     reference
-      "RFC 4760: Multiprotocol Extentions for BGP-4.";
+      "RFC 4760: Multiprotocol Extensions for BGP-4.";
   }
 
   identity route-refresh {
