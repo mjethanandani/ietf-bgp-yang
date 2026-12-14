@@ -503,7 +503,7 @@ INSERT_TEXT_FROM_FILE(../bin/ietf-bgp@YYYY-MM-DD-rib-tree.txt)
       <xref section="3.7.1" target="RFC9907"/>.</t>
 
       <t>The "ietf-bgp" YANG module and "ietf-bgp-policy" YANG module defines a
-      data models that are designed to
+      data model that are designed to
       be accessed via YANG-based management protocols, such as the Network
       Configuration Protocol (NETCONF) <xref target="RFC6241"/> and RESTCONF
       <xref target="RFC8040"/>. These YANG-based management protocols (1) have
@@ -1801,10 +1801,10 @@ INSERT_TEXT_FROM_FILE(../src/yang/example-bgp-configuration-a.1.6.xml,68)
         respectively. R1 advertises 5 prefixes to R2 and R3, as
         shown below.</t>
         <ul spacing="normal" indent="3">
-          <li>192.0.2.1/32 and 192.0.2.5/32 2.2.2.2/32 with community 11:11</li>
+          <li>192.0.2.1/32 and 192.0.2.5/32 with community 11:11</li>
           <li>192.0.2.9/32 and 192.0.2.13/32 with community 11:11 and
           22:22</li>
-          <li>192.0.2.17/32 with community 33.33</li>
+          <li>192.0.2.17/32 with community 33:33</li>
         </ul>
         <t>Route Policy TO_R2 defines the policy that R1 uses in route
         updates towards R2. It consists of three statements, statement
@@ -2139,15 +2139,15 @@ ANY = "." ; Represents any ASN
 ASN = ; A 32-bit unsigned integer 1..4294967295
     ("1"/"2"/"3"/"4"/"5"/"6"/"7"/"8"/"9") 0*8<DIGIT> /
     ("1"/"2"/"3") 9<DIGIT> /
-    "4"        ("0"/"1") 8<DIGIT> /
-    "42"       ("0"/"1"/"2"/"3"/"4"/"5"/"6"/"7"/"8") 7<DIGIT> /
-    "429"      ("0"/"1"/"2"/"3") 6<DIGIT> /
-    "4294"     ("0"/"1"/"2"/"3"/"4"/"5"/"6"/"7"/"8") 5<DIGIT> /
-    "42949"    ("0"/"1"/"2"/"3"/"4"/"5") 4<DIGIT> /
-    "429496"   ("0"/"1"/"2"/"3"/"4"/"5"/"6") 3<DIGIT> /
-    "4294967"  ("0"/"1") 2<DIGIT> /
-    "4294972"  ("0"/"1"/"2"/"3"/"4"/"5"/"6"/"7"/"8") <DIGIT> /
-    "42949729" ("0"/"1"/"2"/"3"/"4"/"5")
+    "4"         ("0"/"1") 8<DIGIT> /
+    "42"        ("0"/"1"/"2"/"3"/"4"/"5"/"6"/"7"/"8") 7<DIGIT> /
+    "429"       ("0"/"1"/"2"/"3") 6<DIGIT> /
+    "4294"      ("0"/"1"/"2"/"3"/"4"/"5"/"6"/"7"/"8") 5<DIGIT> /
+    "42949"     ("0"/"1"/"2"/"3"/"4"/"5") 4<DIGIT> /
+    "429496"    ("0"/"1"/"2"/"3"/"4"/"5"/"6") 3<DIGIT> /
+    "4294967"   ("0"/"1") 2<DIGIT> /
+    "42949672"   ("0"/"1"/"2"/"3"/"4"/"5"/"6"/"7"/"8") <DIGIT> /
+    "429496729" ("0"/"1"/"2"/"3"/"4"/"5")
 
 BOL = "^" ; Match empty beginning of line
 

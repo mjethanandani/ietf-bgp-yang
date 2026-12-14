@@ -121,7 +121,7 @@
       <bgp
           xmlns="urn:ietf:params:xml:ns:yang:ietf-bgp">
         <global>
-          <as>1</as>
+          <as>64496</as>
           <afi-safis>
             <afi-safi>
               <name>bast:ipv4-unicast</name>
