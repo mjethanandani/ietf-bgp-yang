@@ -135,7 +135,6 @@ submodule ietf-bgp-common-multiprotocol {
        basis";
     leaf enabled {
       type boolean;
-      must ". = ../../../../graceful-restart/enabled";
       must "not(.) or ../../../../graceful-restart/enabled" {
         error-message
           "Graceful restart for an AFI/SAFI requires graceful restart
