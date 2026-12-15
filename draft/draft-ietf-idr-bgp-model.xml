@@ -374,7 +374,9 @@
 
             <t hangText="Prefix limit:">
               An upper bound on the number of prefixes accepted from a
-              neighbor.
+              neighbor (an inbound limit).  This document does not model a
+              limit on the number of prefixes advertised to a neighbor (an
+              outbound limit); such a limit can be added by augmentation.
             </t>
 
             <t hangText="Multipath:">
