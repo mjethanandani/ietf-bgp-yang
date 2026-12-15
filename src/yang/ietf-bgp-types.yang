@@ -74,8 +74,8 @@ module ietf-bgp-types {
     description
       "Support for BFD detection of BGP neighbor reachability.";
     reference
-      "RFC 5880: Bidirectional Forward Detection (BFD),
-       RFC 5881: Bidirectional Forward Detection for IPv4 and IPv6
+      "RFC 5880: Bidirectional Forwarding Detection (BFD),
+       RFC 5881: Bidirectional Forwarding Detection for IPv4 and IPv6
                  (Single Hop),
        RFC 5883: Bidirectional Forwarding Detection (BFD) for
                  Multihop Paths.";
@@ -221,7 +221,7 @@ module ietf-bgp-types {
           "Ordered set of Member Autonomous Systems in the local
            confederation that the UPDATE message has traversed.";
         reference
-          "RFC 5065: Autonomous System Configuration for BGP.";
+          "RFC 5065: Autonomous System Confederations for BGP.";
       }
 
       enum as-confed-set {
@@ -230,7 +230,7 @@ module ietf-bgp-types {
           "Unordered set of Member Autonomous Systems in the local
            confederation that the UPDATE message has traversed.";
         reference
-          "RFC 5065: Autonomous System Configuration for BGP.";
+          "RFC 5065: Autonomous System Confederations for BGP.";
       }
     }
     description
@@ -261,7 +261,7 @@ module ietf-bgp-types {
        external, or the related confederation type.";
     reference
       "RFC 4271: A Border Gateway Protocol 4 (BGP-4), Sec 1.1.
-       RFC 5065: Autonomous System Configuration for BGP.";
+       RFC 5065: Autonomous System Confederations for BGP.";
   }
 
   typedef bgp-session-direction {

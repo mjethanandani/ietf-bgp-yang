@@ -655,7 +655,7 @@ submodule ietf-bgp-common {
           "Flag to enable sending / receiving accumulated IGP
            attribute in routing updates";
         reference
-          "RFC 7311: AIGP Metric Attribute for BGP.";
+          "RFC 7311: The Accumulated IGP Metric Attribute for BGP.";
       }
       leaf ignore-next-hop-igp-metric {
         type boolean;
