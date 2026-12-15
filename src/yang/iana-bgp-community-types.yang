@@ -168,6 +168,8 @@ module iana-bgp-community-types {
        16 octets global administrator and 2 octets local
        administrator.
 
+       The canonical representation uses lowercase characters.
+
        Note: The patterns above are excerpted from RFC 8294.";
     reference
       "RFC 5701: IPv6 Address Specific BGP Extended Community
@@ -198,6 +200,8 @@ module iana-bgp-community-types {
        ipv6-route-origin:(IPv6 address):(local-admin)
        16 octets global administrator and 2 octets local
        administrator.
+
+       The canonical representation uses lowercase characters.
 
        Note: The patterns above are excerpted from RFC 8294.";
     reference
@@ -394,7 +398,9 @@ module iana-bgp-community-types {
     description
       "Raw extended community value encoded as
        raw:(hex-octet):(hex-octet):...:(hex-octet)
-       with 8 hex-encoded octets.";
+       with 8 hex-encoded octets.
+
+       The canonical representation uses lowercase characters.";
   }
 
   typedef bgp-ext-community-type {

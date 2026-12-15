@@ -252,7 +252,9 @@ submodule ietf-bgp-rib-attributes {
       description
         "Extended community type in raw format only, encoded as
          raw:(hex-octet):(hex-octet):...:(hex-octet) with 8
-         hex-encoded octets.";
+         hex-encoded octets.
+
+         The canonical representation uses lowercase characters.";
     }
   }
 
@@ -281,7 +283,9 @@ submodule ietf-bgp-rib-attributes {
       description
         "IPv6 extended community type in raw format only, encoded as
          ipv6-raw:(hex-octet):(hex-octet):...:(hex-octet) with 20
-         hex-encoded octets.";
+         hex-encoded octets.
+
+         The canonical representation uses lowercase characters.";
     }
   }
 
