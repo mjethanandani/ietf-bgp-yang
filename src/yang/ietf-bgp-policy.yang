@@ -725,6 +725,7 @@ module ietf-bgp-policy {
       }
 
       container set-community {
+        presence "Modifies communities";
         description
           "Action to set the community attributes of the route, along
            with options to modify how the community is modified.
@@ -771,6 +772,7 @@ module ietf-bgp-policy {
       }
 
       container set-ext-community {
+        presence "Modifies extended communities";
         description
           "Action to set the extended community attributes of the
            route, along with options to modify how the community is
@@ -815,6 +817,7 @@ module ietf-bgp-policy {
       }
 
       container set-ipv6-ext-community {
+        presence "Modifies IPv6 extended communities";
         description
           "Action to set the IPv6 extended community attributes of
            the route, along with options to modify how the community
@@ -859,6 +862,7 @@ module ietf-bgp-policy {
       }
 
       container set-large-community {
+        presence "Modifies large communities";
         description
           "Action to set the large community attributes of the
            route, along with options to modify how the community is
