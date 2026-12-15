@@ -13,7 +13,7 @@ submodule ietf-bgp-neighbor {
   import iana-bgp-afi-safi-types {
     prefix bast;
     reference
-      "RFC XXXX: YANG Model for Border Gateway Protocol (BGP-4).";
+      "IANA_FOO_URL_With_REV";
   }
   import ietf-bgp-types {
     prefix ibt;
@@ -60,6 +60,10 @@ submodule ietf-bgp-neighbor {
      This version of this YANG module is part of RFC XXXX
      (https://www.rfc-editor.org/info/rfcXXXX); see the RFC itself
      for full legal notices.
+
+     All revisions of IETF and IANA published modules can be found at
+     the 'YANG Parameters' registry group:
+     <https://www.iana.org/assignments/yang-parameters>.
 
      The key words 'MUST', 'MUST NOT', 'REQUIRED', 'SHALL', 'SHALL
      NOT', 'SHOULD', 'SHOULD NOT', 'RECOMMENDED', 'NOT RECOMMENDED',
@@ -141,7 +145,7 @@ submodule ietf-bgp-neighbor {
               this AFI/SAFI that are used for forwarding.  These
               include route that are:
 
-              - 'elibigle-route' is true.
+              - 'eligible-route' is true.
               - 'best-path' true, or the implementation installs this
                 route as part of multiple path load balancing
                 procedures."; 
@@ -235,12 +239,9 @@ submodule ietf-bgp-neighbor {
          bgpPeerIn/OutUpdates.";
     }
     leaf update-time {
-      type yang:timeticks;
+      type yang:date-and-time;
       description
-        "Timestamp for the last BGP UPDATE message for the peer.
-
-         The value is the timestamp in seconds relative to
-         the Unix Epoch (Jan 1, 1970 00:00:00 UTC).";
+        "Timestamp for the last BGP UPDATE message for the peer.";
       reference
         "RFC 4271: A Border Gateway Protocol 4 (BGP-4), Section 4.3 
          RFC 4271: A Border Gateway Protocol 4 (BGP-4), Established

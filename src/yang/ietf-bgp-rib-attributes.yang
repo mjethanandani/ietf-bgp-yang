@@ -14,7 +14,7 @@ submodule ietf-bgp-rib-attributes {
   import iana-bgp-community-types {
     prefix bct;
     reference
-      "RFC XXXX: YANG Model for Border Gateway Protocol (BGP-4).";
+      "IANA_FOO_URL_With_REV";
   }
   import ietf-bgp-community-types {
     prefix ibct;
@@ -60,6 +60,10 @@ submodule ietf-bgp-rib-attributes {
      This version of this YANG module is part of RFC XXXX
      (https://www.rfc-editor.org/info/rfcXXXX); see the RFC itself
      for full legal notices.
+
+     All revisions of IETF and IANA published modules can be found at
+     the 'YANG Parameters' registry group:
+     <https://www.iana.org/assignments/yang-parameters>.
 
      The key words 'MUST', 'MUST NOT', 'REQUIRED', 'SHALL', 'SHALL
      NOT', 'SHOULD', 'SHOULD NOT', 'RECOMMENDED', 'NOT RECOMMENDED',
@@ -241,12 +245,16 @@ submodule ietf-bgp-rib-attributes {
 
     leaf-list ext-community-raw {
       type string {
-        pattern 'raw:([0-9A-F][0-9A-F]:){7}[0-9A-F][0-9A-F]';
+        pattern 'raw:'
+             + '([0-9a-fA-F][0-9a-fA-F]:){7}'
+             + '[0-9a-fA-F][0-9a-fA-F]';
       }
       description
         "Extended community type in raw format only, encoded as
          raw:(hex-octet):(hex-octet):...:(hex-octet) with 8
-         hex-encoded octets.";
+         hex-encoded octets.
+
+         The canonical representation uses lowercase characters.";
     }
   }
 
@@ -275,7 +283,9 @@ submodule ietf-bgp-rib-attributes {
       description
         "IPv6 extended community type in raw format only, encoded as
          ipv6-raw:(hex-octet):(hex-octet):...:(hex-octet) with 20
-         hex-encoded octets.";
+         hex-encoded octets.
+
+         The canonical representation uses lowercase characters.";
     }
   }
 

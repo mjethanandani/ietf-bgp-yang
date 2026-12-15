@@ -113,6 +113,10 @@ module ietf-bgp {
      (https://www.rfc-editor.org/info/rfcXXXX); see the RFC itself
      for full legal notices.
 
+     All revisions of IETF and IANA published modules can be found at
+     the 'YANG Parameters' registry group:
+     <https://www.iana.org/assignments/yang-parameters>.
+
      The key words 'MUST', 'MUST NOT', 'REQUIRED', 'SHALL', 'SHALL
      NOT', 'SHOULD', 'SHOULD NOT', 'RECOMMENDED', 'NOT RECOMMENDED',
      'MAY', and 'OPTIONAL' in this document are to be interpreted as
@@ -187,7 +191,7 @@ module ietf-bgp {
               If the check determines they are not equal and
               treat-as-withdraw is false, a BGP NOTIFICATION is sent.
               If treat-as-withdraw is true, the routes will be
-              withdraw without and no NOTIFICATION is sent.";
+              withdrawn and no NOTIFICATION is sent.";
            reference
              "RFC 4271: A Border Gateway Protocol 4 (BGP-4),
               Section 6.3.
@@ -434,7 +438,7 @@ module ietf-bgp {
             uses graceful-restart-config;
             leaf peer-restart-time {
               type uint16 {
-                range "0..4096";
+                range "0..4095";
               }
               config false;
               description
@@ -494,7 +498,7 @@ module ietf-bgp {
           container prefix-limit {
             description
               "Parameters relating to the prefix limit for the
-               AFI-SAFI";
+               neighbor, for this AFI-SAFI";
 
             uses prefix-limit-config-common;
 
@@ -846,7 +850,7 @@ module ietf-bgp {
           container prefix-limit {
             description
               "Parameters relating to the prefix limit for the
-               AFI-SAFI";
+               peer-group.";
 
             uses prefix-limit-config-common;
           }
@@ -861,7 +865,7 @@ module ietf-bgp {
                 "AFI, SAFI configuration available for the
                  neighbor or group";
               reference
-                "RFC 4724: Graceful Restart Mechanism for BGP.";
+                "RFC 4760: Multiprotocol Extensions for BGP-4.";
               uses mp-afi-safi-config;
               container graceful-restart {
                 if-feature "ibt:graceful-restart";

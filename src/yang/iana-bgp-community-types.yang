@@ -11,7 +11,7 @@ module iana-bgp-community-types {
   }
 
   organization
-    "IANA";
+    "Internet Assigned Numbers Authority (IANA)";
   contact
     "Internet Assigned Numbers Authority
 
@@ -45,6 +45,10 @@ module iana-bgp-community-types {
 
      The most recent version of this YANG module is available at
      <https://www.iana.org/assignments/iana-bgp-community-types>.
+
+     All revisions of IETF and IANA published modules can be found at
+     the 'YANG Parameters' registry group:
+     <https://www.iana.org/assignments/yang-parameters>.
 
      The key words 'MUST', 'MUST NOT', 'REQUIRED', 'SHALL', 'SHALL
      NOT', 'SHOULD', 'SHOULD NOT', 'RECOMMENDED', 'NOT RECOMMENDED',
@@ -159,6 +163,8 @@ module iana-bgp-community-types {
        16 octets global administrator and 2 octets local
        administrator.
 
+       The canonical representation uses lowercase characters.
+
        Note: The patterns above are excerpted from RFC 8294.";
     reference
       "RFC 5701: IPv6 Address Specific BGP Extended Community
@@ -190,6 +196,8 @@ module iana-bgp-community-types {
        16 octets global administrator and 2 octets local
        administrator.
 
+       The canonical representation uses lowercase characters.
+
        Note: The patterns above are excerpted from RFC 8294.";
     reference
       "RFC 5701: IPv6 Address Specific BGP Extended Community
@@ -199,8 +207,8 @@ module iana-bgp-community-types {
   typedef bgp-ipv6-ext-community-raw-type {
     type string {
       pattern 'ipv6-raw:'
-            + '([0-9A-Fa-f][0-9A-Fa-f]:){19}'
-            + '[0-9A-Fa-f][0-9A-Fa-f]';
+            + '([0-9a-fA-F][0-9a-fA-F]:){19}'
+            + '[0-9a-fA-F][0-9a-fA-F]';
     }
     description
       "Raw IPv6 extended community value encoded as
@@ -379,13 +387,15 @@ module iana-bgp-community-types {
   typedef bgp-ext-community-raw-type {
     type string {
       pattern 'raw:'
-            + '([0-9A-Fa-f][0-9A-Fa-f]:){7}'
-            + '[0-9A-Fa-f][0-9A-Fa-f]';
+            + '([0-9a-fA-F][0-9a-fA-F]:){7}'
+            + '[0-9a-fA-F][0-9a-fA-F]';
     }
     description
       "Raw extended community value encoded as
        raw:(hex-octet):(hex-octet):...:(hex-octet)
-       with 8 hex-encoded octets.";
+       with 8 hex-encoded octets.
+
+       The canonical representation uses lowercase characters.";
   }
 
   typedef bgp-ext-community-type {

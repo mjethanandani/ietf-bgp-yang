@@ -43,6 +43,10 @@ module ietf-bgp-types {
      (https://www.rfc-editor.org/info/rfcXXXX); see the RFC itself
      for full legal notices.
 
+     All revisions of IETF and IANA published modules can be found at
+     the 'YANG Parameters' registry group:
+     <https://www.iana.org/assignments/yang-parameters>.
+
      The key words 'MUST', 'MUST NOT', 'REQUIRED', 'SHALL', 'SHALL
      NOT', 'SHOULD', 'SHOULD NOT', 'RECOMMENDED', 'NOT RECOMMENDED',
      'MAY', and 'OPTIONAL' in this document are to be interpreted as
@@ -264,21 +268,6 @@ module ietf-bgp-types {
        RFC 5065: Autonomous System Configuration for BGP.";
   }
 
-  typedef bgp-session-direction {
-    type enumeration {
-      enum inbound {
-        description
-          "Refers to all NLRI received from the BGP peer";
-      }
-      enum oubound {
-        description
-          "Refers to all NLRI advertised to the BGP peer";
-      }
-    }
-    description
-      "Type to describe the direction of NLRI transmission";
-  }
-
   typedef rr-cluster-id-type {
     type union {
       type uint32;
@@ -294,7 +283,7 @@ module ietf-bgp-types {
 
   typedef graceful-restart-time-type {
     type uint16 {
-      range "0..4096";
+      range "0..4095";
     }
     units "seconds";
     description
@@ -331,8 +320,8 @@ module ietf-bgp-types {
            as the Graceful Notification ('N') bit.  It is used to
            indicate Graceful Restart support for BGP NOTIFICATION
            messages.  A BGP speaker indicates support for the
-           procedures in this document by advertising a Graceful
-           Restart Capability with its 'N' bit set (value 1).";
+           procedures in RFC 8538 by advertising a Graceful Restart
+           Capability with its 'N' bit set (value 1).";
         reference
           "RFC 8538: Notification Message Support for BGP Graceful
            Restart, Section 2.";
