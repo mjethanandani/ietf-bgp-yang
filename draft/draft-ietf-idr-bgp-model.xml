@@ -147,8 +147,7 @@
         target="RFC5065">Autonomous System Confederations for BGP
         </xref>, <xref target="RFC2439">BGP Route Flap Damping
         </xref>, <xref target="RFC4724">Graceful Restart Mechanism for
-        BGP </xref>, <xref target="RFC6811">BGP Prefix Origin
-        Validation </xref>, and <xref target="RFC7911">Advertisement
+        BGP </xref>, and <xref target="RFC7911">Advertisement
         of Multiple Paths in BGP</xref>. It attempts to make the model
         extensible by using identities for well known standard
         community types, and the use of "raw" string to support new
@@ -292,7 +291,7 @@
         </list></t>
 
 	<t>
-	  These modules also make use of standard Internet types, such
+	  These modules also make use of standard types, such
 	  as IP addresses and prefixes, autonomous system numbers,
 	  etc., defined in <xref target="RFC9911">Common YANG Data
 	  Types </xref>.
@@ -364,8 +363,8 @@ INSERT_TEXT_FROM_FILE(../bin/ietf-bgp@YYYY-MM-DD-sub-tree.txt)
         +--rw bgp
           +--rw global!
              +--rw afi-safis
-                +--rw afi-safi* [afi-safi-name]
-                   +--rw afi-safi-name              identityref
+                +--rw afi-safi* [name]
+                   +--rw name              identityref
                    |
                    +--rw ipv4-unicast
                    |     ...
@@ -616,13 +615,13 @@ INSERT_TEXT_FROM_FILE(../bin/ietf-bgp@YYYY-MM-DD-rib-tree.txt)
             URI:urn:ietf:params:xml:ns:yang:ietf-bgp
             URI:urn:ietf:params:xml:ns:yang:ietf-bgp-community-types
             URI:urn:ietf:params:xml:ns:yang:ietf-bgp-policy
+            URI:urn:ietf:params:xml:ns:yang:ietf-bgp-session-security
             URI:urn:ietf:params:xml:ns:yang:ietf-bgp-types
             URI:urn:ietf:params:xml:ns:yang:iana-bgp-community-types
             URI:urn:ietf:params:xml:ns:yang:iana-bgp-afi-safi-types
             URI:urn:ietf:params:xml:ns:yang:iana-bgp-capabilities
             URI:urn:ietf:params:xml:ns:yang:iana-bgp-notification
             URI:urn:ietf:params:xml:ns:yang:iana-bgp-rib-types
-            URI:urn:ietf:params:xml:ns:yang:iana-bgp-session-security
             ]]></artwork>
           </figure></t>
 
@@ -1566,8 +1565,6 @@ INSERT_TEXT_FROM_FILE(../bin/submodules/ietf-bgp-session-security@YYYY-MM-DD.yan
 
       <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.6793.xml"/>
 
-      <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.6811.xml"/>
-
       <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.6996.xml"/>
 
       <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.7311.xml"/>
@@ -1947,7 +1944,7 @@ INSERT_TEXT_FROM_FILE(../bin/ietf-bgp-policy@YYYY-MM-DD-tree.txt)
       <section title="Why not use standard POSIX regular expressions?">
         <ul>
         <li>It would be necessary to standardize the format of the AS_PATH
-        in this module.  See above for reasons this was not chosen.</li>
+        in this module.  See above for reasons why this was not chosen.</li>
 
         <li>Consistently dealing with separator token in the configured AS_PATH
         regular expression can be error-prone.  Operators interacting with BGP

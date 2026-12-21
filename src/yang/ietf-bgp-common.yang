@@ -534,7 +534,7 @@ submodule ietf-bgp-common {
       type ibt:graceful-restart-time-type;
       description
         "Estimated time (in seconds) for the local BGP speaker to
-         restart a session. This value is advertise in the graceful
+         restart a session. This value is advertised in the graceful
          restart BGP capability.  This is a 12-bit value, referred to
          as Restart Time in RFC4724.  Per RFC4724, the suggested
          default value is <= the hold-time value.";

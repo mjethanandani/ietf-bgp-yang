@@ -236,6 +236,15 @@ submodule ietf-bgp-rib-tables {
         "Reference to the extended community attribute for the
          route.";
     }
+    leaf ipv6-ext-community-index {
+      type leafref {
+        path "../../../../../../../bgp:ipv6-ext-communities/"
+           + "bgp:ipv6-ext-community/bgp:index";
+      }
+      description
+        "Reference to the IPv6 extended community attribute for the
+         route.";
+    }
     leaf large-community-index {
       type leafref {
         path "../../../../../../../bgp:large-communities/"
