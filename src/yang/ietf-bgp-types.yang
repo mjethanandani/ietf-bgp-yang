@@ -270,7 +270,7 @@ module ietf-bgp-types {
         description
           "Refers to all NLRI received from the BGP peer";
       }
-      enum oubound {
+      enum outbound {
         description
           "Refers to all NLRI advertised to the BGP peer";
       }

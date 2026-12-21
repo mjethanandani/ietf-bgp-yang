@@ -66,7 +66,7 @@ submodule ietf-bgp-rib {
 
      adj-rib-in-pre: This is a per-neighbor table containing the BGP
      routes received from the neighbor before any local input policy
-     rules has been applied.  This can be considered the 'raw' routes
+     rules have been applied.  This can be considered the 'raw' routes
      from a given neighbor.
 
      adj-rib-in-post: This is a per-neighbor table containing
@@ -551,9 +551,9 @@ submodule ietf-bgp-rib {
                   uses clear-routes {
                     description
                       "Clears the adj-rib-out state for the
-                       containing neighbor. Subsequently, neighbors
-                       will announce BGP updates to resynchronize
-                       these routes.";
+                       containing neighbor. Subsequently, the local
+                       system will announce BGP updates to
+                       resynchronize these routes.";
                   }
                 }
                 container adj-rib-out-post {
@@ -565,9 +565,9 @@ submodule ietf-bgp-rib {
                   uses clear-routes {
                     description
                       "Clears the adj-rib-out state for the
-                       containing neighbor. Subsequently, neighbors
-                       will announce BGP updates to resynchronize
-                       these routes.";
+                       containing neighbor. Subsequently, the local
+                       system will announce BGP updates to
+                       resynchronize these routes.";
                   }
                 }
               }
